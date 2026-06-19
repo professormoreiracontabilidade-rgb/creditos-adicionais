@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcards - Créditos Orçamentários</title>
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(180deg,#073b8e,#041d4a);
+    color:#111;
+}
+.container{
+    max-width:480px;
+    margin:auto;
+    min-height:100vh;
+    padding:16px;
+}
+.topo{
+    background:#fff;
+    border-radius:22px;
+    padding:18px;
+    text-align:center;
+    box-shadow:0 6px 18px rgba(0,0,0,.25);
+    margin-bottom:14px;
+}
+.topo h1{
+    margin:0;
+    color:#073b8e;
+    font-size:23px;
+    line-height:1.2;
+}
+.topo p{
+    margin:8px 0 0;
+    font-size:15px;
+    font-weight:bold;
+    color:#333;
+}
+.progresso{
+    background:#ffd54f;
+    color:#111;
+    border-radius:15px;
+    padding:11px;
+    font-weight:900;
+    text-align:center;
+    margin-bottom:14px;
+}
+.card-area{perspective:1200px}
+.card{
+    width:100%;
+    min-height:440px;
+    position:relative;
+    transform-style:preserve-3d;
+    transition:transform .6s;
+    cursor:pointer;
+}
+.card.virado{transform:rotateY(180deg)}
+.face{
+    position:absolute;
+    width:100%;
+    min-height:440px;
+    backface-visibility:hidden;
+    border-radius:24px;
+    padding:24px 20px;
+    box-shadow:0 8px 22px rgba(0,0,0,.35);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+.frente{
+    background:#ffe4ef;
+    border:4px solid #fff;
+}
+.verso{
+    background:#d9efff;
+    border:4px solid #fff;
+    transform:rotateY(180deg);
+}
+.etiqueta{
+    display:inline-block;
+    background:#073b8e;
+    color:#fff;
+    padding:8px 13px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:900;
+    margin-bottom:14px;
+    align-self:flex-start;
+}
+.pergunta{
+    font-size:26px;
+    line-height:1.26;
+    font-weight:900;
+    color:#111;
+}
+.resposta{
+    font-size:22px;
+    line-height:1.38;
+    font-weight:bold;
+    color:#111;
+}
+.dica{
+    margin-top:18px;
+    font-size:14px;
+    color:#333;
+    font-weight:bold;
+    text-align:center;
+}
+.botoes{
+    display:flex;
+    gap:10px;
+    margin-top:16px;
+}
+button{
+    border:0;
+    border-radius:16px;
+    padding:15px 10px;
+    font-size:17px;
+    font-weight:900;
+    cursor:pointer;
+    box-shadow:0 4px 10px rgba(0,0,0,.25);
+}
+.btn{
+    flex:1;
+    background:#ffd54f;
+    color:#111;
+}
+.reiniciar{
+    width:100%;
+    margin-top:10px;
+    background:#fff;
+    color:#073b8e;
+}
+.rodape{
+    margin-top:16px;
+    text-align:center;
+    color:white;
+    font-size:13px;
+    font-weight:bold;
+}
+@media(max-width:380px){
+    .pergunta{font-size:23px}
+    .resposta{font-size:20px}
+    .card,.face{min-height:470px}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="topo">
+        <h1>📚 Créditos Orçamentários</h1>
+        <p>Flashcards Mobile — Professor Moreira</p>
+    </div>
+
+    <div class="progresso" id="progresso"></div>
+
+    <div class="card-area">
+        <div class="card" id="card" onclick="virarCard()">
+            <div class="face frente">
+                <span class="etiqueta">PERGUNTA</span>
+                <div class="pergunta" id="pergunta"></div>
+                <div class="dica">Toque no cartão para virar</div>
+            </div>
+            <div class="face verso">
+                <span class="etiqueta">RESPOSTA</span>
+                <div class="resposta" id="resposta"></div>
+                <div class="dica">Toque novamente para voltar</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="botoes">
+        <button class="btn" onclick="voltar(event)">⬅️ Voltar</button>
+        <button class="btn" onclick="avancar(event)">Avançar ➡️</button>
+    </div>
+    <button class="reiniciar" onclick="reiniciar(event)">🔄 Reiniciar</button>
+
+    <div class="rodape">Curso de Contabilidade Professor Moreira</div>
+</div>
+
+<script>
+const cards = [{"p": "O que é crédito orçamentário?", "r": "É a autorização legislativa para a realização da despesa pública."}, {"p": "Quais são os tipos de créditos orçamentários?", "r": "Os créditos orçamentários podem ser iniciais ou adicionais."}, {"p": "O que é crédito orçamentário inicial?", "r": "É aquele aprovado na Lei Orçamentária Anual — LOA."}, {"p": "Onde constam os créditos orçamentários iniciais?", "r": "Nos orçamentos fiscal, da seguridade social e de investimento das empresas estatais não dependentes."}, {"p": "O que é dotação orçamentária?", "r": "É a importância consignada no orçamento para atender determinada despesa."}, {"p": "Para que serve a dotação?", "r": "Serve para executar ações que cabem à Administração Pública realizar."}, {"p": "Na LOA, a despesa deve ser discriminada no mínimo por quais elementos?", "r": "Por categoria econômica, grupo de natureza de despesa e modalidade de aplicação."}, {"p": "A Lei 4.320/1964 instituiu formalmente o orçamento-programa?", "r": "Não formalmente. Mas introduziu a necessidade de o orçamento evidenciar os programas de governo."}, {"p": "O que o art. 2º da Lei 4.320/1964 determina?", "r": "A Lei do Orçamento conterá discriminação da receita e da despesa, evidenciando a política econômico-financeira e o programa de trabalho do governo."}, {"p": "Quais princípios aparecem no art. 2º da Lei 4.320/1964?", "r": "Unidade, universalidade e anualidade."}, {"p": "O que a Portaria SOF/SETO/ME nº 42/1999 tornou obrigatório?", "r": "A identificação das ações em funções, subfunções, programas, projetos, atividades e operações especiais."}, {"p": "Nas leis orçamentárias e balanços, as ações são identificadas como?", "r": "Funções, subfunções, programas, projetos, atividades e operações especiais."}, {"p": "Qual é a ideia central do orçamento-programa?", "r": "Mostrar o que será realizado pelo governo, por meio de programas e ações, e quanto isso custará à sociedade."}, {"p": "O orçamento-programa foca apenas nos objetos de gasto?", "r": "Não. Ele busca evidenciar programas, ações e resultados, e não apenas itens isolados de despesa."}, {"p": "Por que não é eficiente aprovar a LOA até o nível de elemento de despesa?", "r": "Porque tornaria a alteração orçamentária mais burocrática e menos eficiente."}, {"p": "Qual é a lógica do enfoque de resultado?", "r": "Mais importante que a forma de contratação é saber se o objetivo do gasto foi alcançado de modo eficiente."}, {"p": "O que atende ao princípio da especificação?", "r": "A identificação por funções, subfunções, programas, projetos, atividades, operações especiais, categoria econômica, grupo de natureza e modalidade de aplicação."}, {"p": "O que a classificação da despesa evidencia?", "r": "Evidencia como a Administração Pública está efetuando os gastos para atingir determinados fins."}, {"p": "O orçamento anual pode ser alterado?", "r": "Sim. Pode ser alterado por meio de créditos adicionais."}, {"p": "O que são créditos adicionais?", "r": "São autorizações de despesas não computadas ou insuficientemente dotadas na Lei Orçamentária."}, {"p": "Qual artigo da Lei 4.320/1964 classifica os créditos adicionais?", "r": "O art. 41 da Lei nº 4.320/1964."}, {"p": "Quais são os três tipos de créditos adicionais?", "r": "Suplementares, especiais e extraordinários."}, {"p": "O que são créditos suplementares?", "r": "São destinados ao reforço de dotação orçamentária já existente."}, {"p": "Palavra-chave dos créditos suplementares?", "r": "Reforço de dotação."}, {"p": "O que são créditos especiais?", "r": "São destinados a despesas para as quais não haja dotação orçamentária específica."}, {"p": "Palavra-chave dos créditos especiais?", "r": "Despesa nova sem dotação específica."}, {"p": "O que são créditos extraordinários?", "r": "São destinados a despesas urgentes e imprevistas."}, {"p": "Em quais casos cabem créditos extraordinários?", "r": "Guerra, comoção interna ou calamidade pública."}, {"p": "O crédito suplementar incorpora-se ao orçamento?", "r": "Sim. Ele se incorpora ao orçamento, adicionando-se à dotação que deve reforçar."}, {"p": "Créditos especiais e extraordinários se incorporam à dotação original?", "r": "Não. Eles conservam sua especificidade e suas despesas são demonstradas separadamente."}, {"p": "Como ampliar dotações abertas por crédito especial ou extraordinário?", "r": "Pela regra prevista no próprio crédito ou, se houver omissão, pela abertura de novos créditos especiais ou extraordinários."}, {"p": "Como são abertos os créditos suplementares e especiais?", "r": "Por decreto do Poder Executivo, com prévia autorização legislativa, recursos disponíveis e exposição justificada."}, {"p": "Créditos suplementares e especiais dependem de recursos disponíveis?", "r": "Sim. Necessitam da existência de recursos disponíveis."}, {"p": "Quais recursos podem abrir créditos suplementares e especiais?", "r": "Superávit financeiro, excesso de arrecadação, anulação de dotações ou créditos adicionais, e operações de crédito autorizadas."}, {"p": "O que é superávit financeiro para créditos adicionais?", "r": "É o superávit apurado em balanço patrimonial do exercício anterior."}, {"p": "O excesso de arrecadação pode financiar créditos adicionais?", "r": "Sim. É uma das fontes para abertura de créditos suplementares e especiais."}, {"p": "A anulação de dotação pode financiar créditos adicionais?", "r": "Sim. Pode ser anulação parcial ou total de dotações ou créditos adicionais autorizados em lei."}, {"p": "Operações de crédito podem financiar créditos adicionais?", "r": "Sim, desde que autorizadas de forma juridicamente possível ao Poder Executivo."}, {"p": "Recursos de veto, emenda ou rejeição da LOA podem ser usados?", "r": "Sim. Se ficarem sem destinação, podem abrir créditos especiais e suplementares mediante autorização legislativa."}, {"p": "A reserva de contingência pode ser usada para créditos adicionais?", "r": "Sim. Ela pode ser utilizada para abertura de créditos adicionais."}, {"p": "Por que a reserva de contingência pode ser usada?", "r": "Porque não há execução direta da reserva; ela atende passivos contingentes, riscos e eventos fiscais imprevistos."}, {"p": "Como são abertos os créditos extraordinários segundo a Lei 4.320/1964?", "r": "Por decreto do Poder Executivo, submetido ao Poder Legislativo correspondente."}, {"p": "Na União, como são abertos os créditos extraordinários?", "r": "Por medida provisória do Poder Executivo, submetida ao Congresso Nacional."}, {"p": "Qual é a regra geral de vigência dos créditos adicionais?", "r": "A vigência restringe-se ao exercício financeiro em que foram autorizados."}, {"p": "Qual é a exceção de vigência dos créditos especiais e extraordinários?", "r": "Se abertos nos últimos quatro meses do exercício, podem ser reabertos e vigorar até o fim do exercício seguinte."}, {"p": "Qual fundamento constitucional trata da reabertura dos créditos especiais e extraordinários?", "r": "Art. 167, § 2º, da Constituição Federal."}, {"p": "O que são outras alterações orçamentárias na União?", "r": "Alterações de atributos do crédito orçamentário, como modalidade de aplicação, RP, IU e fonte de recursos."}, {"p": "Outras alterações orçamentárias são feitas por lei?", "r": "Na União, em regra, são realizadas por atos infralegais, observadas as autorizações da LDO."}, {"p": "Além dos créditos adicionais, que outras alterações podem ocorrer no orçamento?", "r": "Transposição, remanejamento e transferência."}, {"p": "Transposição, remanejamento e transferência estão na Lei 4.320/1964?", "r": "Não. Surgiram no texto constitucional de 1988."}, {"p": "Transposição, remanejamento e transferência são créditos adicionais?", "r": "Não. Não se confundem com créditos adicionais."}, {"p": "A que estão associados transposição, remanejamento e transferência?", "r": "À realocação de recursos entre categorias de programação ou entre órgãos."}, {"p": "O que é transposição?", "r": "É a realocação no âmbito dos programas de trabalho, dentro do mesmo órgão."}, {"p": "O que é remanejamento?", "r": "É a realocação na organização de um ente público, com destinação de recursos de um órgão para outro."}, {"p": "O que é transferência?", "r": "É a realocação de recursos entre categorias econômicas de despesa, dentro do mesmo órgão e do mesmo programa de trabalho."}, {"p": "O art. 167, VI, da Constituição permite livremente transposição, remanejamento ou transferência?", "r": "Não. É vedado sem prévia autorização legislativa."}, {"p": "Qual é a regra do art. 167, VI, da Constituição Federal?", "r": "É vedada a transposição, remanejamento ou transferência de recursos de uma categoria de programação para outra ou de um órgão para outro sem prévia autorização legislativa."}, {"p": "Existe exceção para ciência, tecnologia e inovação?", "r": "Sim. A transposição, remanejamento ou transferência pode ser admitida por ato do Poder Executivo, sem prévia autorização legislativa, para viabilizar projetos restritos a essas funções."}, {"p": "Resumo mental dos créditos adicionais?", "r": "Suplementar reforça. Especial cria dotação. Extraordinário atende urgência e imprevisão."}];
+
+let atual = 0;
+const pergunta = document.getElementById("pergunta");
+const resposta = document.getElementById("resposta");
+const progresso = document.getElementById("progresso");
+const card = document.getElementById("card");
+
+function carregar(){
+    pergunta.textContent = cards[atual].p;
+    resposta.textContent = cards[atual].r;
+    progresso.textContent = "Cartão " + (atual+1) + " de " + cards.length;
+    card.classList.remove("virado");
+}
+
+function virarCard(){
+    card.classList.toggle("virado");
+}
+
+function avancar(e){
+    e.stopPropagation();
+    if(atual < cards.length-1){
+        atual++;
+        carregar();
+    }
+}
+
+function voltar(e){
+    e.stopPropagation();
+    if(atual > 0){
+        atual--;
+        carregar();
+    }
+}
+
+function reiniciar(e){
+    e.stopPropagation();
+    atual = 0;
+    carregar();
+}
+
+carregar();
+</script>
+
+</body>
+</html>
